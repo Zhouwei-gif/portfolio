@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#09232c"><meta name="description" content="八秒录音，三种聊法。AI 角色互动作品集。"><title>海堤声音修补铺</title>
+<link rel="stylesheet" href="style.css"><body>
+<div class="top"><a href="#shop" class="brand"><svg width="27" height="28" viewBox="0 0 27 28" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 11v6m5-11v16M12 2v24m5-18v12m5-15v18m4-13v7"/></svg>海堤声音修补铺</a><div><a href="index.html">两个产品</a><a href="portfolio.pdf" target="_blank" rel="noopener">作品集 PDF</a></div></div><main id="shop"><aside><div class="flag">23:47　/　海堤夜市</div><div class="foot">AI 陪伴产品作品集</div></aside>
+<article><header><span id="kicker"></span><button class="link" id="again">重新开始</button></header>
+<h1 id="title"></h1><p class="muted" id="sub"></p>
+<div id="tape">
+<div class="strip"><span id="label">原带</span><span id="tune">海浪 · 嗦面 · 碗响</span><span id="time">0:00 / 0:08</span></div>
+<div class="deck"><button id="play" aria-label="播放录音">▶</button><div id="bars"></div><div class="spools" aria-hidden="true"><i></i><i></i></div></div>
+<div class="switch"><button id="raw">听原带</button><button id="edit">听剪辑</button><a id="take" download>保存这盘带</a></div></div>
+<audio preload="auto" src="sea.mp3"></audio><div id="msg" role="status"></div>
+<div id="story" aria-live="polite"></div><div class="choices" id="opts"></div>
+<div id="desk" hidden>
+<form id="correct" hidden><label for="who">敲碗的人记错了？改成你自己的称呼</label><div><input id="who" maxlength="8" placeholder="例如，阿婆" autocomplete="off" required><button>改口</button></div></form>
+<div id="state"></div>
+<div class="knobs"><button id="gull">换海鸥</button><button id="tide">只留海</button><button id="noodle">留嗦面</button><button id="bowl">留碗响</button></div>
+<button id="visit" class="primary">收好带子，明晚再来</button>
+</div>
+<details id="logbook"><summary>偷看方听的便签</summary><div id="history"></div></details>
+<nav><button id="feedback" class="link">给这段对话打分</button><button class="link" id="download" disabled>导出反馈 CSV（0）</button></nav><p id="report" aria-live="polite"></p>
+<div class="bridge"><strong>本次体验反馈</strong><p id="bridgeInfo"></p><div><button id="sendReview">带入听诊室复核</button><button id="saveReview">下载对话与反馈</button></div><small>仅在本浏览器传递本次会话。你可以先打分，再检查角色的问题。</small></div><small>AI 辅助编写的分支剧本，使用预混音频。记忆与评分仅在本页保留，刷新前请导出评分。</small></article></main><section id="design">
+<div class="bio"><div><div class="cap">角色设计　/　SillyTavern</div><h2>方听，嘴快，手慢。</h2><p>她替母亲剪过一条叫卖录音，把喘气声全抹平了。母亲听完说，“这人卖一天鱼都不累啊？”从此，方听动剪刀前会先问一句，哪一声得留着。</p><a class="textlink" href="fangting.json" download="方听_酒馆角色卡.json">下载方听的角色卡</a></div>
+<div class="note"><div class="cap">写进角色卡的三条约定</div>
+<details open><summary>怎么开玩笑？</summary>拿声音和物件开玩笑。玩家说“不好笑”，当轮就收住，不解释笑点。</details>
+<details><summary>记忆冲突时听谁的？</summary>世界书只记两下碗响。玩家先说是爸爸敲的，又改口说是姐姐，下一轮沿用姐姐。</details>
+<details><summary>“别问”之后怎么接话？</summary>删掉“你还好吗”，换成一个动作。她把手从推子上挪开，确认原件没动，留出沉默。</details></div></div>
+<div class="lab"><div class="cap">产品实验　/　播放意图判断</div><h2>“继续聊”会让录音响起来吗？</h2>
+<p>假设刚才按下了暂停。试一句话，看看两版规则会怎么做。</p>
+<form id="check"><input id="phrase" aria-label="暂停后的输入" maxlength="120" required value="继续聊，别放录音。"><button>对比结果</button></form>
+<div class="presets"><button>我回来了。</button><button>继续放这段录音。</button><button>那八秒，再给我听一次。</button></div>
+<div id="compare" aria-live="polite"><div>初版 · 只看关键词<strong id="base"></strong></div><div>改版 · 先排除否定和引用<strong id="new"></strong></div></div>
+<p id="why"></p><p class="minor">12 条自拟指令中，判对数从 6 条增至 11 条，仍漏掉“再给我听一次”。这是单独的文本规则试验，不控制上方播放器，未测大模型或真实用户。</p></div>
+<div class="downloads"><h2>带走作品</h2><div><a href="portfolio.pdf" download="听诊室_产品作品集.pdf">作品集 PDF</a><a href="tests.xlsx" download="方听_对话复测.xlsx">Excel 复测表</a><a href="pack.zip" download="听诊室_附件.zip">完整附件 ZIP</a></div></div>
+</section><footer>海堤声音修补铺<a href="#shop">回到店里</a></footer>
+
+<dialog><div class="between"><b>这句回应合适吗？</b><button class="link" id="cancel">取消</button></div>
+<p class="muted line" id="quote"></p><div class="rate"></div><div class="between"><small>1　完全不合适</small><small>5　非常合适</small></div>
+<label for="tag">最值得改的地方</label><select id="tag"><option>暂无</option><option>语气不符</option><option>没接住情绪</option><option>记错细节</option><option>替我做主</option><option>播放异常</option><option>其他</option></select>
+<label for="note">哪一句让你有这种感觉？（选填）</label><textarea rows="3" id="note" maxlength="220" placeholder="请勿填写个人信息"></textarea><button id="save" disabled class="primary">保存本轮评分</button><small>同一局的同一轮只保留最后一次评分。数据不会上传。</small></dialog>
+<script src="levels.js"></script><script src="story.js"></script><script src="lab.js"></script></body></html>

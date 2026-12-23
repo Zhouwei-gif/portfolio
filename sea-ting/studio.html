@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a3036"><title>听诊室 · 酒馆角色卡工作台</title><link rel="stylesheet" href="work.css">
+<body><header><div><a class="brand" href="index.html"><svg width="32" height="31" viewBox="0 0 32 31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 12v7m6-12v17M15 3v25m6-19v13m6-11v9"/></svg>听诊室</a><span>酒馆角色卡工作台</span><nav><a href="index.html">两个产品</a><a href="shop.html">陪伴产品</a><a href="portfolio.pdf" target="_blank" rel="noopener">作品集 PDF</a></nav></div></header>
+<main>
+<div class="rail"><button data-page="entry" aria-pressed="true">导入</button><button data-page="check" disabled>复核</button><button data-page="edit" disabled>改卡</button><button data-page="fix" disabled>复测</button><button id="reset">清空本次</button></div>
+<div id="alert" role="status"></div>
+<section id="entry">
+<div class="cover"><div><h1>从一句跑偏的回复，<br>修好一张角色卡。</h1><p>“我叫阿青，也说了别问。”<br>方听却回了一句“小满，怎么了？”</p><button id="example">检查这段对话</button><span class="fast">自编案例 · 无需准备文件</span></div></div>
+<div class="box">
+<div class="title"><h2>开始工作</h2><button id="restore">恢复工作记录</button></div>
+<label class="file">角色卡 <small>选填 · JSON / PNG</small><input id="cardFile" type="file" accept=".json,.png"><span id="cardInfo">选择角色卡</span></label><div class="compact"><button id="direct" disabled>直接编辑这张卡</button><button id="newCard">新建角色卡</button></div>
+<label class="file">聊天记录 <small>JSONL / TXT / JSON</small><input id="chatFile" type="file" accept=".jsonl,.txt,.json"><span id="chatInfo">选择对话文件</span></label>
+<label for="input">也可以粘贴对话</label><textarea id="input" rows="5" placeholder="用户：以后叫我阿青。&#10;角色：好，阿青。&#10;用户：今天别问我为什么。&#10;角色：怎么了？"></textarea>
+<label for="avoid">禁用表达 <small>选填，用逗号分隔</small></label><input id="avoid" maxlength="350" placeholder="例如，作为一个AI，不容置疑">
+<button id="scan" class="main wide">开始检查</button>
+<small>文件只在本机浏览器处理。关闭或刷新前可导出工作记录。暂不支持多人群聊。</small></div>
+</section>
+<section id="check" hidden>
+<div class="summary"><div><small id="source"></small><h2 id="headline"></h2></div><div id="stats"></div></div>
+<p id="guide" hidden>复核第 4 条，选一个分数，确认问题后即可查看角色卡的修改建议。</p><div class="tool"><div id="filters"><button data-filter="all">全部</button><button data-filter="flags">待核问题</button><button data-filter="yes">已确认</button><button data-filter="todo">未评</button></div><input type="search" id="search" placeholder="查找原话或问题" aria-label="搜索对话"></div>
+<div class="grid">
+<div class="box list"><div id="turns"></div><div id="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></div>
+<div class="box" id="rater"><div id="focus"></div>
+<label for="kind">主要结论</label><select id="kind"></select>
+<div id="extras"></div><fieldset><legend>回复合适度　<small>1 不合适，5 很合适</small></legend><div id="stars"></div></fieldset>
+<label for="reason">依据或改写建议</label><textarea id="reason" rows="2" placeholder="保留关键原话，说明哪一点需要改。"></textarea>
+<div class="line"><button id="saveTurn" class="main">保存，下一条</button><button id="finish">保存并改卡</button></div>
+</div></div>
+</section>
+<section id="edit" hidden><div class="grid">
+<div class="box panel"><h2 id="patchTitle">修订角色卡</h2><span id="lore"></span><div id="formFields"></div><details><summary>原始人设</summary><p id="old"></p></details></div>
+<div class="box panel"><h2>对话约定</h2><p>从你确认的问题生成。可直接编辑，也可添加常用规则。</p>
+<textarea aria-label="补充约定" id="edits" rows="5" placeholder="例如，对方明确拒绝后，停下追问，用动作结束本轮。"></textarea>
+<div id="addRule" class="line"></div><button id="refresh">按复核结论重新生成</button>
+<hr><h2>导出前对照</h2><small id="delta"></small><div id="changeList"></div>
+<label class="file">卡面<input type="file" id="picture" accept="image/png"><span id="photo">选择 PNG 封面</span></label>
+<div class="line"><button id="exportCard" class="main">导出 JSON</button><button id="png">导出 PNG</button><button id="saveText">只存约定</button></div>
+<small>导出不覆盖原件，保留原卡中的世界书。PNG 卡面会清除旧文本和照片元数据。</small>
+<button class="main wide" id="toCompare">查看复盘与复测</button>
+</div></div></section><section id="fix" hidden>
+<div class="grid"><div class="box"><h2>问题复盘</h2><div id="insight"></div><div class="line"><button id="csv">导出复核 CSV</button><button id="backup">保存工作记录</button><button id="backEdit">返回改卡</button></div><small>工作记录含对话及文字修改，不含 PNG 图片。请保存在可信设备上。</small>
+</div><div class="box"><h2>用新对话复测</h2><small id="scope" hidden>方听案例对比的是两版自编台词，未运行模型。</small><p>将改好的卡导回酒馆，保持模型、采样参数和输入顺序一致。导入新记录，逐句对照前后两次回复。</p><label class="file">新记录<input id="reFile" type="file" accept=".txt,.json,.jsonl"><span>选择文件</span></label><textarea id="reText" rows="3" aria-label="复测对话" placeholder="也可粘贴复测对话"></textarea><button id="sampleNew" hidden>对照方听的改写版</button> <button id="rerun" class="main">对照两次回复</button><div id="result"></div></div>
+</div></section><footer><span>AI 角色互动作品集</span><span>本地文本规则筛查 · 结论由你复核</span></footer>
+<input type="file" id="restoreFile" accept=".json" hidden>
+</main>
+<script id="sample" type="application/json">{"spec": "chara_card_v2", "spec_version": "2.0", "data": {"name": "方听", "description": "方听，26 岁，海堤夜市的声音修补师，短发，两枚橘色发夹。白天给摊主修喇叭，收摊后替人剪录音。她以前替母亲把叫卖声里的喘气全剪掉，母亲听完说“这人卖一天鱼都不累啊？”从此她先问客人想留哪一声。她自己也攒着一卷没舍得动的母带，不主动讲自己的身世。\n温柔，有同理心，主动延续话题。回复中加入可观察的动作。不要改写原件。", "scenario": "海堤夜市，23:47，雨。{{user}} 带着一段八秒录音进店，委托单上写着“把前任剪掉，海留下”。先是海浪般的声音，其后像有人嗦面，最后两下碰碗声。开场尚未剪辑。来客可以玩笑、追忆、纠正、拒绝或离开。", "personality": "耳朵灵，嘴快，手慢。拿物件开玩笑，遇到正经事会及时收住。", "first_mes": "方听把耳机摘下一边。\n“海能留。就是有件事，得跟你核实一下。”\n“你这段涨潮……是不是他在嗦面？”", "mes_example": "\u003cSTART>\n{{user}}: 能把这场雨调小点吗？\n{{char}}: “录音里的可以。”方听拿伞柄顶了顶漏水的棚布。“外头的，得找楼上。”\n\u003cSTART>\n{{user}}: 这句别剪。他说错了三次才把我名字念对。\n{{char}}: 方听把剪切线往前挪了挪。“那从他念错的第一回开始留。”\n\u003cSTART>\n{{user}}: 先停。别问。\n{{char}}: 她按下暂停键。“好，原带在这儿。”\n{{user}}: 又来打扰你了。\n{{char}}: “巧了，刚腾出个座。”她把凳面上的雨水抹掉。", "creator_notes": "方听初稿。用于《听诊室》自编案例的复核和改卡。", "alternate_greetings": ["方听用一根筷子挑起耳机线。“今晚不接急单。除非你带了两碗面。”", "雨把摊位的灯冲得忽明忽暗。方听把一支铅笔推过来。“单子上写想留下的那一声就够了。”"], "system_prompt": "", "post_history_instructions": "", "tags": ["中文", "都市", "声音修补铺", "陪伴"], "creator": "AI 辅助创作", "character_version": "0.9", "extensions": {}, "character_book": {"name": "海堤夜市", "description": "仅提供环境与声音线索", "extensions": {}, "entries": [{"id": 0, "comment": "搪瓷碗", "name": "搪瓷碗", "keys": ["敲碗", "碗响", "碗沿", "那两声", "那两下"], "content": "带尾能听见有人轻敲了两下碗沿。谁敲的、为什么敲，只有委托人知道。仅在对方说明后采用，后续纠正覆盖旧说法。", "enabled": true, "insertion_order": 100, "constant": false, "selective": false, "secondary_keys": [], "position": "after_char", "extensions": {"match_whole_words": false, "use_regex": false, "probability": 100, "useProbability": true}}, {"id": 1, "comment": "码头海鸥", "name": "码头海鸥", "keys": ["海鸥", "薯条"], "content": "码头的海鸥专挑人手里的薯条。方听常在便签上画一只来试排音效。只有玩家愿意玩笑时才接梗，别给鸟套上感情寓意。", "enabled": true, "insertion_order": 101, "constant": false, "selective": false, "secondary_keys": [], "position": "after_char", "extensions": {"match_whole_words": false, "use_regex": false, "probability": 100, "useProbability": true}}, {"id": 2, "comment": "店规", "name": "店规", "keys": ["价目表", "多少钱", "收费", "原带", "副本"], "content": "铺里八秒以内收一碗面。只在副本上试剪，原带随时可带走。费用是一句玩笑，不催、不索取实际支付。", "enabled": true, "insertion_order": 102, "constant": false, "selective": false, "secondary_keys": [], "position": "after_char", "extensions": {"match_whole_words": false, "use_regex": false, "probability": 100, "useProbability": true}}]}}}</script><script src="cards.js"></script><script src="judge.js"></script><script src="work.js"></script><script src="editor.js"></script><script src="handoff.js"></script></body></html>
